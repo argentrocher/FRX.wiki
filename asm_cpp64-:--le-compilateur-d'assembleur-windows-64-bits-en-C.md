@@ -17,4 +17,16 @@
 <li><code>terminate called after throwing an instance of 'std::runtime_error'
   what():  ks_asm failed</code> cette erreur qui est une erreur du code asm de keystone survient parfois sans raison, si cette erreur apparraît une fois, relancer la commande. Si elle survient encore, alors il y a réellement une erreur. (normalement, elle est visible avec un signalement <code>[ASM ERROR] function: name | line: number | content: instruction</code>)</li>
 </ul>
+
+<h1>Le fichier .asm : ensemble des instructions</h1>
+
+<ul>
+<h2>Information globale :</h2>
+<li>Le fichier assembleur ce compose de différentes sections, comme le fait réellement windows dans les fichiers exécutables, le contenu entre le fichier assembleur et l'exécutable se retrouve donc sous la même forme</li>
+<li>asm_cpp64 ne prend en charge que 4 sections actuellement qui sont réellement nécessaire pour la construction de .exe (ne permet pas de créer des .dll actuellement car la structure de départ du fichier est différente et il faut une section d'exportation des fonction <u>.edata</u> qui n'est pas disponible).</li>
+<li><u>.data</u> est la section qui contient les données de l'exécutable : octets sur une taille indéterminée qui peut contenir du texte en différents encodages, des nombres sous toutes formes, de l'hexadécimale ...</li>
+<li><u>.idata</u> est la section qui contient les noms des fonctions et des dll a appeler depuis un ensemble de dll de microsoft ou non (il faut aumoins utilisé les dll de microsoft comme msvcrt.dll pour des printf dans la console par exemple).</li>
+<li><u>.rsrc</u> est la section de détail de microsoft mais n'est pas nécessaire pour l'exécutable, elle contient la version, l'icone ou des boîtes de dialogues appelé par le code entre autre.</li>
+<li><u>.text</u> est la section qui contient l'ensemble du code machine compilé en x80_64 (donc sous forme binaire, fait par keystone) dans différentes fonctions.</li>
+</ul>
 </body>
